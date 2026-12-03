@@ -10,27 +10,27 @@
 
 لا شيء جديد يخرج من الجهاز: زر «تواصل معنا» يفتح تطبيق البريد في جوال المستخدم فقط (مذكور في `docs/play_data_safety.md`). لا تغيير في الأذونات.
 
-## ملاحظات الإصدار (حد Google Play: 500 حرف لكل لغة؛ العربية 368 والإنجليزية 432)
+## ملاحظات الإصدار (حد Google Play: 500 حرف لكل لغة؛ العربية 377 والإنجليزية 401)
 
-النسخة 5 لم تُرفع، فهذه الملاحظات تجمع ما فيها وما أُضيف بعدها.
+النسخة 5 لم تُرفع، فهذه الملاحظات تجمع كل ما جدّ منذ النسخة 4 المنشورة، ومنه التأمل. الجلسات المرشدة لا تُذكر بالإنجليزية لأنها مخفية فيها حتى يُولَّد الصوت الإنجليزي.
 
 ```
 <ar>
 جديد في هذا التحديث:
 • إصلاح المساعد الذكي مع Gemini: موديل أخف وأسرع يُختار تلقائيًا، ومحاولة ثانية حين يزدحم المزوّد.
 • التطبيق بالعربية والإنجليزية، ويتبع لغة الجوال.
-• أدوات جديدة في المدرب: عجلة الحياة وتسمية المشاعر مجانًا، وأربع أدوات بالاشتراك.
-• ثلاثة مجالات جديدة للمدرب: العلاقات، والعمل، والحياة الرقمية.
+• التأمل: مؤقت بأجراس، ونغمة 40 هرتز، وتنفّس هادئ، وجلسات مرشدة بالاشتراك.
+• أدوات جديدة في المدرب، وثلاثة مجالات جديدة: العلاقات، والعمل، والحياة الرقمية.
 • عملات أكثر في الميزانية.
 • زر «تواصل معنا» للدعم.
 </ar>
 <en-US>
 What's new:
-• Fixed the AI assistant with Gemini: a lighter, faster model is chosen for you, and a busy provider is retried once.
-• The app is now in Arabic and English, following your phone's language.
-• New coach tools: wheel of life and naming feelings for free, plus four with the subscription.
-• Three new coach areas: relationships, work, and digital life.
-• More currencies in the budget.
+• Fixed the AI assistant with Gemini: a lighter, faster model is set for you, and a busy provider is retried once.
+• Arabic and English, following your phone's language.
+• Meditation: a silent timer with bells, a 40 Hz tone and calm breathing.
+• New coach tools and three new coach areas: relationships, work and digital life.
+• More budget currencies.
 • A "Contact us" button for support.
 </en-US>
 ```
@@ -92,8 +92,9 @@ Eman is a self-reflection and organization tool. It is not a medical device and 
 
 ## ما يفعله المالك في Play Console
 
+0. **قبل الإرسال للمراجعة:** إقرار «تشغيل الوسائط» في «محتوى التطبيق» ← «أذونات الخدمات التي تعمل في المقدمة»، لأن هذه أول نسخة منشورة فيها التأمل (`FOREGROUND_SERVICE_MEDIA_PLAYBACK` لم يكن في 1.0.0+4). الفيديو مسجّل على المحاكي في `%USERPROFILE%\Videos\eman_meditation_play_console.mp4`، والخطوات في `docs/release_meditation_checklist.md` (القسم 2).
 1. رفع `app-release.aab` في إصدار جديد بالقناة المناسبة، ولصق ملاحظات الإصدار أعلاه.
 2. في «التواجد في المتجر» ← «تفاصيل المتجر»: التأكد أن بريد التواصل هو نفسه بريد زر «تواصل معنا».
 3. (مستحسن) إضافة وصف المتجر بالإنجليزية من «التواجد في المتجر» ← «الترجمات».
-4. تحديث وصف اشتراك `eman_coach_monthly` إن كان يعدّد ما يفتحه، بإضافة أدوات المدرب الأربع.
+4. تحديث مزايا اشتراك `eman_coach_monthly`: «عمّق أكثر» بلا حد، وجلسات التأمل المرشدة والحركية، وأدوات المدرب الأربع.
 5. صوت المرشد الإنجليزي لم يُولَّد بعد: الجلسات المرشدة تبقى مخفية بالإنجليزية حتى يُولَّد (`docs/meditation_recording_script_en.md`)، وهذا لا يمنع الإصدار.

@@ -106,6 +106,19 @@ class AiService {
     }
   }
 
+  /// محادثة المساعد العام: [previous] رسائل سابقة مكتملة (تبدأ بالمستخدم وتتناوب، من
+  /// `AssistantChatService.contextFrom`)، ثم السؤال الجديد [prompt]. لا يرمي: الفشل يرجع رسالة
+  /// ثابتة بلغة التطبيق مع `failed: true`، فتُحفظ للعرض ولا تُرسل سياقًا لاحقًا.
+  Future<({String text, bool failed})> askAssistantInConversation(List<AiMessage> previous, String prompt) async {
+    if (!isConfigured) return (text: missingKeyMessage, failed: true);
+    try {
+      final reply = await sendRaw(AiRequest(messages: [...previous, AiMessage.user(prompt)]));
+      return (text: reply.text, failed: false);
+    } catch (e) {
+      return (text: aiFriendlyError(e), failed: true);
+    }
+  }
+
   /// Analyzes an image with an optional text prompt (Multimodal Vision).
   /// الأخطاء تعود رسالة عربية ثابتة؛ لمن يحتاج التمييز بين الخطأ والرد استعمل [analyzeImageStrict].
   Future<String> analyzeImage({

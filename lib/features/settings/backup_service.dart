@@ -66,6 +66,7 @@ class BackupService {
     'budget_plan',
     'coach_sessions',
     'exercise_images',
+    'assistant_chat',
   ];
 
   static const String fileExtension = 'emanbak';

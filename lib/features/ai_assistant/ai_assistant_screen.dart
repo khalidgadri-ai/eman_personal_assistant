@@ -6,6 +6,7 @@ import '../../core/theme/app_theme.dart';
 import '../../core/widgets/ai_provider_screen.dart';
 import '../settings/settings_button.dart';
 import '../../l10n/l10n.dart';
+import 'assistant_chat_service.dart';
 
 class AIAssistantScreen extends StatefulWidget {
   const AIAssistantScreen({super.key});
@@ -14,12 +15,25 @@ class AIAssistantScreen extends StatefulWidget {
   State<AIAssistantScreen> createState() => _AIAssistantScreenState();
 }
 
+/// فقاعة في المحادثة. [saved] false لإشعار التفعيل: يُعرض فقط، فلا يُحفظ ولا يُرسل سياقًا.
+class _Bubble {
+  const _Bubble(this.message, {this.saved = true});
+
+  final AssistantChatMessage message;
+  final bool saved;
+}
+
 class _AIAssistantScreenState extends State<AIAssistantScreen> {
   AiService? _aiService;
+
+  /// null إن تعذّر فتح الصندوق: المحادثة تعمل عندها في الذاكرة فقط، كما كانت قبل الحفظ.
+  AssistantChatService? _chat;
   String _systemPrompt = buildAssistantSystemPrompt(null);
   final TextEditingController _promptController = TextEditingController();
   final ScrollController _scrollController = ScrollController();
-  final List<Map<String, String>> _messages = [];
+
+  /// الرسائل بعد الترحيب. الترحيب نفسه لا يُحفظ: يُكتب عند العرض بلغة التطبيق الحالية.
+  final List<_Bubble> _bubbles = [];
   bool _isLoading = false;
   bool _isInitialized = false;
   UserProfile? _profile;
@@ -31,8 +45,8 @@ class _AIAssistantScreenState extends State<AIAssistantScreen> {
     _initServices();
   }
 
-  /// تغيير لغة التطبيق يعيد بناء تعليمات المساعد بلغته الجديدة. المحادثة تبقى كما هي، إلا رسالة
-  /// الترحيب حين لم تبدأ محادثة بعد: تُكتب من جديد باللغة الجديدة.
+  /// تغيير لغة التطبيق يعيد بناء تعليمات المساعد بلغته الجديدة. المحادثة تبقى كما هي، والترحيب
+  /// يُكتب عند العرض فيتبع اللغة الجديدة وحده.
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
@@ -48,9 +62,6 @@ class _AIAssistantScreenState extends State<AIAssistantScreen> {
     setState(() {
       _systemPrompt = systemPrompt;
       _aiService = service;
-      if (_messages.length == 1 && _messages.first['sender'] == 'assistant') {
-        _messages[0] = {'sender': 'assistant', 'text': assistantGreeting(_profile?.name ?? '')};
-      }
     });
   }
 
@@ -64,15 +75,72 @@ class _AIAssistantScreenState extends State<AIAssistantScreen> {
     }
     final systemPrompt = buildAssistantSystemPrompt(profile);
     final service = await AiService.create(systemPrompt: systemPrompt);
-    if (mounted) {
-      setState(() {
-        _profile = profile;
-        _systemPrompt = systemPrompt;
-        _aiService = service;
-        _messages.add({'sender': 'assistant', 'text': assistantGreeting(profile?.name ?? '')});
-        _isInitialized = true;
-      });
+    AssistantChatService? chat;
+    var history = const <AssistantChatMessage>[];
+    try {
+      chat = await AssistantChatService.getInstance();
+      history = chat.messages();
+    } catch (e) {
+      debugPrint('AIAssistantScreen: could not open the saved chat (${e.runtimeType})');
     }
+    if (!mounted) return;
+    setState(() {
+      _profile = profile;
+      _systemPrompt = systemPrompt;
+      _aiService = service;
+      _chat = chat;
+      _bubbles
+        ..clear()
+        ..addAll(history.map(_Bubble.new));
+      _isInitialized = true;
+    });
+    _scrollToBottom(animate: false);
+  }
+
+  /// فشل الحفظ لا يوقف المحادثة: الرسالة تبقى ظاهرة، ولا يُطبع إلا نوع الخطأ.
+  Future<void> _save(AssistantChatMessage message) async {
+    try {
+      await _chat?.add(message);
+    } catch (e) {
+      debugPrint('AIAssistantScreen: could not save a message (${e.runtimeType})');
+    }
+  }
+
+  bool get _hasSavedMessages => _bubbles.any((b) => b.saved);
+
+  /// «محادثة جديدة»: يمسح المحادثة المحفوظة بعد تأكيد، ولا يمس شيئًا آخر.
+  Future<void> _confirmNewChat() async {
+    final l10n = context.l10n;
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        backgroundColor: AppTheme.cardColor,
+        title: Text(l10n.assistantNewChatTitle, style: const TextStyle(color: AppTheme.textColor)),
+        content: Text(
+          l10n.assistantNewChatBody,
+          style: const TextStyle(color: AppTheme.subTextColor, height: 1.6),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, false),
+            child: Text(l10n.cancel, style: const TextStyle(color: AppTheme.subTextColor)),
+          ),
+          ElevatedButton(
+            style: ElevatedButton.styleFrom(backgroundColor: AppTheme.primaryColor),
+            onPressed: () => Navigator.pop(dialogContext, true),
+            child: Text(l10n.assistantNewChat, style: const TextStyle(color: Colors.white)),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true || !mounted) return;
+    try {
+      await _chat?.clear();
+    } catch (e) {
+      debugPrint('AIAssistantScreen: could not clear the chat (${e.runtimeType})');
+    }
+    if (!mounted) return;
+    setState(_bubbles.clear);
   }
 
   /// يفتح شاشة إعداد المزوّد (المزوّد والموديل والمفتاح) ثم يعيد تهيئة الخدمة بما حُفظ.
@@ -86,10 +154,10 @@ class _AIAssistantScreenState extends State<AIAssistantScreen> {
       final wasConfigured = _aiService?.isConfigured ?? false;
       _aiService = service;
       if (service.isConfigured && !wasConfigured) {
-        _messages.add({
-          'sender': 'assistant',
-          'text': context.l10n.assistantActivated,
-        });
+        _bubbles.add(_Bubble(
+          AssistantChatMessage(fromUser: false, text: context.l10n.assistantActivated, at: DateTime.now()),
+          saved: false,
+        ));
       }
     });
     _scrollToBottom();
@@ -106,31 +174,46 @@ class _AIAssistantScreenState extends State<AIAssistantScreen> {
       _aiService = service;
     }
 
+    // السياق من المحادثة قبل هذا السؤال: أزواج مكتملة فقط، بلا رسائل خطأ ولا إشعارات.
+    final previous = AssistantChatService.contextFrom([
+      for (final bubble in _bubbles)
+        if (bubble.saved) bubble.message,
+    ]);
+    final question = AssistantChatMessage(fromUser: true, text: text, at: DateTime.now());
     setState(() {
-      _messages.add({'sender': 'user', 'text': text});
+      _bubbles.add(_Bubble(question));
       _isLoading = true;
       _promptController.clear();
     });
     _scrollToBottom();
+    await _save(question);
 
-    final response = await _aiService!.askAssistant(text);
+    final result = await _aiService!.askAssistantInConversation(previous, text);
+    final answer = AssistantChatMessage(
+      fromUser: false,
+      text: result.text,
+      at: DateTime.now(),
+      failed: result.failed,
+    );
+    // يُحفظ الرد حتى لو غادر المستخدم الشاشة قبل وصوله.
+    await _save(answer);
 
     if (!mounted) return;
     setState(() {
-      _messages.add({'sender': 'assistant', 'text': response});
+      _bubbles.add(_Bubble(answer));
       _isLoading = false;
     });
     _scrollToBottom();
   }
 
-  void _scrollToBottom() {
+  void _scrollToBottom({bool animate = true}) {
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (_scrollController.hasClients) {
-        _scrollController.animateTo(
-          _scrollController.position.maxScrollExtent,
-          duration: const Duration(milliseconds: 300),
-          curve: Curves.easeOut,
-        );
+      if (!_scrollController.hasClients) return;
+      final end = _scrollController.position.maxScrollExtent;
+      if (animate) {
+        _scrollController.animateTo(end, duration: const Duration(milliseconds: 300), curve: Curves.easeOut);
+      } else {
+        _scrollController.jumpTo(end);
       }
     });
   }
@@ -148,6 +231,12 @@ class _AIAssistantScreenState extends State<AIAssistantScreen> {
       appBar: AppBar(
         title: Text(context.l10n.assistantTitle),
         actions: [
+          IconButton(
+            key: const Key('assistant_new_chat'),
+            tooltip: context.l10n.assistantNewChat,
+            icon: const Icon(Icons.add_comment_outlined, color: AppTheme.accentColor),
+            onPressed: _isInitialized && !_isLoading && _hasSavedMessages ? _confirmNewChat : null,
+          ),
           // زر إعداد مزوّد الذكاء الاصطناعي ومفتاحه
           IconButton(
             tooltip: context.l10n.assistantProviderSetup,
@@ -176,10 +265,17 @@ class _AIAssistantScreenState extends State<AIAssistantScreen> {
             child: ListView.builder(
               controller: _scrollController,
               padding: const EdgeInsets.all(16),
-              itemCount: _messages.length,
+              // الترحيب أولًا ثم المحادثة المحفوظة.
+              itemCount: _isInitialized ? _bubbles.length + 1 : 0,
               itemBuilder: (context, index) {
-                final msg = _messages[index];
-                final isUser = msg['sender'] == 'user';
+                final message = index == 0
+                    ? AssistantChatMessage(
+                        fromUser: false,
+                        text: assistantGreeting(_profile?.name ?? ''),
+                        at: DateTime.now(),
+                      )
+                    : _bubbles[index - 1].message;
+                final isUser = message.fromUser;
                 return Align(
                   alignment: isUser ? Alignment.centerRight : Alignment.centerLeft,
                   child: Container(
@@ -194,7 +290,7 @@ class _AIAssistantScreenState extends State<AIAssistantScreen> {
                     ),
                     // ردود الذكاء الاصطناعي نص عادي فقط: لا Markdown ولا HTML ولا روابط تُفتح.
                     child: SelectableText(
-                      msg['text']!,
+                      message.text,
                       style: const TextStyle(color: AppTheme.textColor, fontSize: 15, height: 1.5),
                     ),
                   ),

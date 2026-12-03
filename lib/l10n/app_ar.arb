@@ -1143,6 +1143,9 @@
       }
     }
   },
+  "assistantNewChat": "محادثة جديدة",
+  "assistantNewChatTitle": "بدء محادثة جديدة؟",
+  "assistantNewChatBody": "ستُحذف المحادثة الحالية من هذا الجهاز، ولا يمكن استرجاعها.",
   "assistantActivated": "✅ تم تفعيل المزوّد بنجاح! يمكنك الآن استخدام جميع ميزات الذكاء الاصطناعي.",
   "assistantTitle": "🤖 المساعد الذكي",
   "assistantProviderSetup": "إعداد مزوّد الذكاء الاصطناعي",
@@ -1223,6 +1226,54 @@
     "placeholders": {
       "price": {
         "type": "String"
+      }
+    }
+  },
+  "payStartTrial": "جرّب مجانًا لمدة {trial}",
+  "@payStartTrial": {
+    "placeholders": {
+      "trial": {
+        "type": "String"
+      }
+    }
+  },
+  "payTrialThen": "بعد التجربة يصبح {price} شهريًا ويتجدد تلقائيًا. يمكنك الإلغاء من Google Play قبل نهاية التجربة، فلا يُخصم شيء.",
+  "@payTrialThen": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "payTrialDays": "{count, plural, =1{يوم واحد} =2{يومين} few{{count} أيام} many{{count} يومًا} other{{count} يوم}}",
+  "@payTrialDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "payTrialWeeks": "{count, plural, =1{أسبوع} =2{أسبوعين} few{{count} أسابيع} many{{count} أسبوعًا} other{{count} أسبوع}}",
+  "@payTrialWeeks": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "payTrialMonths": "{count, plural, =1{شهر} =2{شهرين} few{{count} أشهر} many{{count} شهرًا} other{{count} شهر}}",
+  "@payTrialMonths": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "payTrialYears": "{count, plural, =1{سنة} =2{سنتين} few{{count} سنوات} many{{count} سنة} other{{count} سنة}}",
+  "@payTrialYears": {
+    "placeholders": {
+      "count": {
+        "type": "int"
       }
     }
   },

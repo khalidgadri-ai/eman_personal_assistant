@@ -32,6 +32,8 @@ void main() {
 
   setUp(() async {
     storage = await TestStorage.inMemory();
+    // الإصلاح عند فتح الخدمة يتبع ساعة الشاشة، لا الشهر الحقيقي الذي تُشغَّل فيه الاختبارات.
+    FreeQuotaService.clock = () => now;
     modelCalls = 0;
     aiAccessCalls = 0;
     aiConfigured = true;

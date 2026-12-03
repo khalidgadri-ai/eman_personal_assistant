@@ -3776,6 +3776,24 @@ abstract class AppLocalizations {
   /// **'بحث في {count} موديل'**
   String searchModels(int count);
 
+  /// No description provided for @assistantNewChat.
+  ///
+  /// In ar, this message translates to:
+  /// **'محادثة جديدة'**
+  String get assistantNewChat;
+
+  /// No description provided for @assistantNewChatTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'بدء محادثة جديدة؟'**
+  String get assistantNewChatTitle;
+
+  /// No description provided for @assistantNewChatBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'ستُحذف المحادثة الحالية من هذا الجهاز، ولا يمكن استرجاعها.'**
+  String get assistantNewChatBody;
+
   /// No description provided for @assistantActivated.
   ///
   /// In ar, this message translates to:
@@ -4045,6 +4063,42 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'اشترك الآن — {price} شهريًا'**
   String paySubscribe(String price);
+
+  /// No description provided for @payStartTrial.
+  ///
+  /// In ar, this message translates to:
+  /// **'جرّب مجانًا لمدة {trial}'**
+  String payStartTrial(String trial);
+
+  /// No description provided for @payTrialThen.
+  ///
+  /// In ar, this message translates to:
+  /// **'بعد التجربة يصبح {price} شهريًا ويتجدد تلقائيًا. يمكنك الإلغاء من Google Play قبل نهاية التجربة، فلا يُخصم شيء.'**
+  String payTrialThen(String price);
+
+  /// No description provided for @payTrialDays.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =1{يوم واحد} =2{يومين} few{{count} أيام} many{{count} يومًا} other{{count} يوم}}'**
+  String payTrialDays(int count);
+
+  /// No description provided for @payTrialWeeks.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =1{أسبوع} =2{أسبوعين} few{{count} أسابيع} many{{count} أسبوعًا} other{{count} أسبوع}}'**
+  String payTrialWeeks(int count);
+
+  /// No description provided for @payTrialMonths.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =1{شهر} =2{شهرين} few{{count} أشهر} many{{count} شهرًا} other{{count} شهر}}'**
+  String payTrialMonths(int count);
+
+  /// No description provided for @payTrialYears.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =1{سنة} =2{سنتين} few{{count} سنوات} many{{count} سنة} other{{count} سنة}}'**
+  String payTrialYears(int count);
 
   /// No description provided for @payAndroidOnly.
   ///

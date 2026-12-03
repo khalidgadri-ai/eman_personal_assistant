@@ -2141,6 +2141,16 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get assistantNewChat => 'New chat';
+
+  @override
+  String get assistantNewChatTitle => 'Start a new chat?';
+
+  @override
+  String get assistantNewChatBody =>
+      'The current chat will be deleted from this device and can\'t be recovered.';
+
+  @override
   String get assistantActivated =>
       '✅ The provider is active! You can now use all the AI features.';
 
@@ -2304,6 +2314,60 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String paySubscribe(String price) {
     return 'Subscribe now — $price a month';
+  }
+
+  @override
+  String payStartTrial(String trial) {
+    return 'Try free for $trial';
+  }
+
+  @override
+  String payTrialThen(String price) {
+    return 'After the trial it\'s $price a month and renews automatically. Cancel in Google Play before the trial ends and you won\'t be charged.';
+  }
+
+  @override
+  String payTrialDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days',
+      one: '1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String payTrialWeeks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count weeks',
+      one: '1 week',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String payTrialMonths(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count months',
+      one: '1 month',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String payTrialYears(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count years',
+      one: '1 year',
+    );
+    return '$_temp0';
   }
 
   @override

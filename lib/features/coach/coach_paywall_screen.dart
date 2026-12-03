@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:in_app_purchase/in_app_purchase.dart';
+import '../../core/services/subscription_offer.dart';
 import '../../core/services/subscription_service.dart';
 import '../../core/theme/app_theme.dart';
 import 'coach_quota_text.dart';
@@ -10,15 +11,33 @@ import '../../l10n/l10n.dart';
 /// من أين فُتحت شاشة الاشتراك: يتغير العنوان، والمزايا هي نفسها (الاشتراك واحد).
 enum PaywallFeature { coach, meditation, tools }
 
+/// مدة التجربة المجانية نصًّا بلغة التطبيق، مثل «أسبوع» أو «7 أيام».
+String trialLengthLabel(AppLocalizations l10n, TrialPeriod period) => switch (period.unit) {
+      TrialUnit.day => l10n.payTrialDays(period.amount),
+      TrialUnit.week => l10n.payTrialWeeks(period.amount),
+      TrialUnit.month => l10n.payTrialMonths(period.amount),
+      TrialUnit.year => l10n.payTrialYears(period.amount),
+    };
+
+Future<SubscriptionOffer?> _loadOffer(SubscriptionService service) => service.loadOffer();
+
 /// شاشة الاشتراك الشهري الواحد: «عمّق أكثر» بلا حد وكل جلسات التأمل.
 /// يرجع true عندما يصبح الاشتراك فعّالًا (شراء أو استعادة).
 class CoachPaywallScreen extends StatefulWidget {
   /// [quotaExhaustedAt]: وقت فتح الشاشة إن كانت المحاولات المجانية قد انتهت، فيُذكر تاريخ
   /// تجددها. بلا قيمة (null) لا يُذكر تاريخ.
-  const CoachPaywallScreen({super.key, this.quotaExhaustedAt, this.feature = PaywallFeature.coach});
+  const CoachPaywallScreen({
+    super.key,
+    this.quotaExhaustedAt,
+    this.feature = PaywallFeature.coach,
+    this.loadOffer = _loadOffer,
+  });
 
   final DateTime? quotaExhaustedAt;
   final PaywallFeature feature;
+
+  /// يُستبدل في الاختبارات فقط؛ الأصل يسأل Google Play عن عروض الاشتراك.
+  final Future<SubscriptionOffer?> Function(SubscriptionService service) loadOffer;
 
   @override
   State<CoachPaywallScreen> createState() => _CoachPaywallScreenState();
@@ -26,7 +45,7 @@ class CoachPaywallScreen extends StatefulWidget {
 
 class _CoachPaywallScreenState extends State<CoachPaywallScreen> {
   SubscriptionService? _subscription;
-  ProductDetails? _product;
+  SubscriptionOffer? _offer;
   StreamSubscription<PurchaseStatus>? _events;
   bool _loading = true;
   bool _busy = false;
@@ -46,17 +65,17 @@ class _CoachPaywallScreenState extends State<CoachPaywallScreen> {
 
   Future<void> _init() async {
     final subscription = await SubscriptionService.getInstance();
-    ProductDetails? product;
+    SubscriptionOffer? offer;
     try {
-      product = await subscription.loadProduct();
+      offer = await widget.loadOffer(subscription);
     } catch (e) {
-      debugPrint('CoachPaywallScreen.loadProduct: $e');
+      debugPrint('CoachPaywallScreen.loadOffer: ${e.runtimeType}');
     }
     if (!mounted) return;
     _events = subscription.purchaseEvents.listen(_onPurchaseEvent);
     setState(() {
       _subscription = subscription;
-      _product = product;
+      _offer = offer;
       _loading = false;
     });
   }
@@ -79,7 +98,7 @@ class _CoachPaywallScreenState extends State<CoachPaywallScreen> {
 
   Future<void> _subscribe() async {
     final subscription = _subscription;
-    final product = _product;
+    final product = _offer?.productToBuy;
     if (subscription == null || product == null) return;
     setState(() {
       _busy = true;
@@ -115,6 +134,15 @@ class _CoachPaywallScreenState extends State<CoachPaywallScreen> {
       _busy = false;
       _message = context.l10n.payNoSubscription;
     });
+  }
+
+  /// لا يُعرض سعر مرحلة مجانية أبدًا كأنه سعر شهري: إما مدة التجربة، أو السعر الشهري للخطة الأساسية.
+  String _buttonLabel(AppLocalizations l10n) {
+    final offer = _offer;
+    if (offer == null) return l10n.payUnavailable;
+    final trial = offer.trialPeriod;
+    if (trial != null) return l10n.payStartTrial(trialLengthLabel(l10n, trial));
+    return l10n.paySubscribe(offer.monthlyPrice);
   }
 
   @override
@@ -191,11 +219,12 @@ class _CoachPaywallScreenState extends State<CoachPaywallScreen> {
                     ),
                   const SizedBox(height: 16),
                   ElevatedButton(
+                    key: const Key('pay_subscribe'),
                     style: ElevatedButton.styleFrom(
                       backgroundColor: AppTheme.primaryColor,
                       padding: const EdgeInsets.symmetric(vertical: 14),
                     ),
-                    onPressed: _busy || _product == null ? null : _subscribe,
+                    onPressed: _busy || _offer == null ? null : _subscribe,
                     child: _busy
                         ? const SizedBox(
                             width: 18,
@@ -203,12 +232,22 @@ class _CoachPaywallScreenState extends State<CoachPaywallScreen> {
                             child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
                           )
                         : Text(
-                            _product == null
-                                ? context.l10n.payUnavailable
-                                : context.l10n.paySubscribe(_product!.price),
+                            _buttonLabel(context.l10n),
+                            textAlign: TextAlign.center,
                             style: const TextStyle(color: Colors.white, fontSize: 16),
                           ),
                   ),
+                  // مع التجربة المجانية: مدتها في الزر، والسعر بعدها هنا بوضوح (سياسة Google Play).
+                  if (_offer case SubscriptionOffer(trialPeriod: _?, :final monthlyPrice))
+                    Padding(
+                      padding: const EdgeInsets.only(top: 8),
+                      child: Text(
+                        context.l10n.payTrialThen(monthlyPrice),
+                        key: const Key('pay_trial_then'),
+                        textAlign: TextAlign.center,
+                        style: const TextStyle(color: AppTheme.textColor, fontSize: 13, height: 1.6),
+                      ),
+                    ),
                   if (!(_subscription?.canPurchase ?? false))
                     Padding(
                       padding: EdgeInsets.only(top: 8),

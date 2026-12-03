@@ -2160,6 +2160,16 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get assistantNewChat => 'محادثة جديدة';
+
+  @override
+  String get assistantNewChatTitle => 'بدء محادثة جديدة؟';
+
+  @override
+  String get assistantNewChatBody =>
+      'ستُحذف المحادثة الحالية من هذا الجهاز، ولا يمكن استرجاعها.';
+
+  @override
   String get assistantActivated =>
       '✅ تم تفعيل المزوّد بنجاح! يمكنك الآن استخدام جميع ميزات الذكاء الاصطناعي.';
 
@@ -2321,6 +2331,72 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String paySubscribe(String price) {
     return 'اشترك الآن — $price شهريًا';
+  }
+
+  @override
+  String payStartTrial(String trial) {
+    return 'جرّب مجانًا لمدة $trial';
+  }
+
+  @override
+  String payTrialThen(String price) {
+    return 'بعد التجربة يصبح $price شهريًا ويتجدد تلقائيًا. يمكنك الإلغاء من Google Play قبل نهاية التجربة، فلا يُخصم شيء.';
+  }
+
+  @override
+  String payTrialDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count يوم',
+      many: '$count يومًا',
+      few: '$count أيام',
+      two: 'يومين',
+      one: 'يوم واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String payTrialWeeks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count أسبوع',
+      many: '$count أسبوعًا',
+      few: '$count أسابيع',
+      two: 'أسبوعين',
+      one: 'أسبوع',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String payTrialMonths(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count شهر',
+      many: '$count شهرًا',
+      few: '$count أشهر',
+      two: 'شهرين',
+      one: 'شهر',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String payTrialYears(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count سنة',
+      many: '$count سنة',
+      few: '$count سنوات',
+      two: 'سنتين',
+      one: 'سنة',
+    );
+    return '$_temp0';
   }
 
   @override

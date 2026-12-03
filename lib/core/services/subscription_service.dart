@@ -7,6 +7,8 @@ import 'package:in_app_purchase/in_app_purchase.dart';
 import 'package:in_app_purchase_android/billing_client_wrappers.dart';
 import 'package:in_app_purchase_android/in_app_purchase_android.dart';
 
+import 'subscription_offer.dart';
+
 class SubscriptionStatus {
   final bool active;
   final DateTime lastVerified;
@@ -47,7 +49,7 @@ class SubscriptionService {
   final InAppPurchase? _store;
   final StreamController<PurchaseStatus> _events = StreamController.broadcast();
   Completer<void>? _pendingRestore;
-  ProductDetails? _product;
+  SubscriptionOffer? _offer;
 
   SubscriptionService._(this._box, this._store);
 
@@ -111,13 +113,13 @@ class SubscriptionService {
     return isActive;
   }
 
-  Future<ProductDetails?> loadProduct() async {
+  /// الخطة الأساسية وسعرها الشهري، وتجربة مجانية إن عرضها Google Play (انظر [pickSubscriptionOffer]).
+  Future<SubscriptionOffer?> loadOffer() async {
     final store = _store;
     if (store == null) return null;
-    if (_product != null) return _product;
+    if (_offer != null) return _offer;
     final response = await store.queryProductDetails({productId});
-    if (response.productDetails.isEmpty) return null;
-    return _product = response.productDetails.first;
+    return _offer = pickSubscriptionOffer(response.productDetails);
   }
 
   /// يفتح نافذة الشراء من Google Play؛ النتيجة تصل عبر [purchaseEvents].

@@ -7,6 +7,7 @@ import 'package:eman_life_app/core/services/encrypted_boxes.dart';
 import 'package:eman_life_app/core/services/free_quota_service.dart';
 import 'package:eman_life_app/core/services/profile_service.dart';
 import 'package:eman_life_app/core/services/subscription_service.dart';
+import 'package:eman_life_app/features/ai_assistant/assistant_chat_service.dart';
 import 'package:eman_life_app/features/awareness/usage_service.dart';
 import 'package:eman_life_app/features/budget/budget_plan_service.dart';
 import 'package:eman_life_app/features/budget/budget_service.dart';
@@ -24,6 +25,7 @@ const List<String> kEncryptedBoxFiles = [
   'expenses_enc',
   'budget_plan_enc',
   'coach_sessions_enc',
+  'assistant_chat_enc',
 ];
 
 /// بيئة تخزين نظيفة لكل اختبار: أول تشغيل بلا أي بيانات ولا مفاتيح.
@@ -42,6 +44,7 @@ class TestStorage {
     BudgetService.resetForTesting();
     BudgetPlanService.resetForTesting();
     CoachSessionService.resetForTesting();
+    AssistantChatService.resetForTesting();
     ProfileService.reset();
     HealthService.resetForTesting();
     UsageService.resetForTesting();

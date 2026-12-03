@@ -8,6 +8,7 @@
         <exclude domain="root" path="app_flutter/profile_enc.hive"/>
         <exclude domain="root" path="app_flutter/health_enc.hive"/>
         <exclude domain="root" path="app_flutter/exercise_images_enc.hive"/>
+        <exclude domain="root" path="app_flutter/assistant_chat_enc.hive"/>
         <exclude domain="sharedpref" path="FlutterSecureStorage.xml"/>
         <exclude domain="sharedpref" path="FlutterSecureKeyStorage.xml"/>
     </cloud-backup>
@@ -18,6 +19,7 @@
         <exclude domain="root" path="app_flutter/profile_enc.hive"/>
         <exclude domain="root" path="app_flutter/health_enc.hive"/>
         <exclude domain="root" path="app_flutter/exercise_images_enc.hive"/>
+        <exclude domain="root" path="app_flutter/assistant_chat_enc.hive"/>
         <exclude domain="sharedpref" path="FlutterSecureStorage.xml"/>
         <exclude domain="sharedpref" path="FlutterSecureKeyStorage.xml"/>
     </device-transfer>

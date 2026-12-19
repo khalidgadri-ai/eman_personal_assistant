@@ -40,15 +40,23 @@ class FreeQuotaService {
     final service = FreeQuotaService._(await Hive.openBox(_boxName));
     // القيم لا تتلف إلا بين تشغيلين، فهذا أنسب وقت لإصلاحها. وفشل الإصلاح لا يمنع الخدمة.
     try {
-      await service.healCorrupt(DateTime.now());
+      await service.healCorrupt(clock());
     } catch (e) {
       debugPrint('FreeQuotaService: could not repair a corrupt value (${e.runtimeType})');
     }
     return service;
   }
 
+  /// ساعة الإصلاح عند الفتح. تُستبدل في الاختبارات فقط، لتتفق مع ساعة الشاشة المختبَرة: إصلاح
+  /// بشهر الجهاز الحقيقي مع شاشة بساعة ثابتة يجعل الشهرين مختلفين، فيُقرأ العدّاد كأنه شهر جديد.
   @visibleForTesting
-  static void resetForTesting() => _instance = null;
+  static DateTime Function() clock = DateTime.now;
+
+  @visibleForTesting
+  static void resetForTesting() {
+    _instance = null;
+    clock = DateTime.now;
+  }
 
   // ───────────────────────── الحساب (دوال صافية، الوقت يُمرَّر من الخارج) ─────────────────────────
 

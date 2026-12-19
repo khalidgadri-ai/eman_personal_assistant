@@ -6,9 +6,11 @@ import 'package:hive/hive.dart';
 import 'package:path_provider/path_provider.dart';
 import '../../core/ai/ai_settings_service.dart';
 import '../../core/app_events.dart';
+import '../../core/config/app_locale.dart';
 import '../../core/services/database_service.dart';
 import '../../core/services/encrypted_boxes.dart';
 import '../../core/services/profile_service.dart';
+import '../ai_assistant/assistant_chat_service.dart';
 import '../awareness/usage_service.dart';
 import '../budget/budget_plan_service.dart';
 import '../budget/budget_service.dart';
@@ -29,6 +31,7 @@ class DataResetService {
     'profile_enc',
     'health_enc',
     'exercise_images_enc',
+    'assistant_chat_enc',
     'app_usage',
   ];
 
@@ -55,9 +58,12 @@ class DataResetService {
     BudgetService.reset();
     BudgetPlanService.reset();
     CoachSessionService.reset();
+    AssistantChatService.reset();
     ProfileService.reset();
     HealthService.reset();
     UsageService.reset();
+    // اللغة إعداد في SharedPreferences الممسوحة: تعود للغة الجوال الآن، لا بعد إعادة التشغيل.
+    AppLocale.choice.value = AppLanguage.system;
     AppEvents.dataErased.value++;
   }
 

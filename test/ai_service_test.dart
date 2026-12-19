@@ -10,6 +10,8 @@ import 'package:eman_life_app/core/ai/ai_settings_service.dart';
 import 'package:eman_life_app/core/config/ai_config.dart';
 import 'package:eman_life_app/core/services/database_service.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:eman_life_app/l10n/app_localizations.dart';
+import 'package:flutter/widgets.dart' show Locale;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -170,6 +172,19 @@ void main() {
       expect(fake.sent[0].messages.single.text, contains('التمرين'));
       expect(fake.sent[1].messages.single.text, contains('الدواء'));
     });
+
+    test('the medicine label is only read, never given a dose by the model', () async {
+      final fake = _FakeProvider((_) => const AiReply('x'));
+      final service = AiService.withProvider(fake);
+
+      await service.analyzeMedicationLabel(Uint8List(1));
+
+      final prompt = fake.sent.single.messages.single.text;
+      expect(prompt, isNot(contains('الموصى بها')));
+      expect(prompt, contains('كما هي مكتوبة على العلبة'));
+      expect(prompt, contains('لا تقترح جرعة من عندك'));
+      expect(lookupAppLocalizations(const Locale('ar')).medLabelNotice, contains('الصيدلي'));
+    });
   });
 
   test('capability prompts carry the user input', () async {
@@ -239,9 +254,51 @@ void main() {
     });
   });
 
+  group('assistant conversation', () {
+    const previous = [AiMessage.user('ما عاصمة اليابان؟'), AiMessage.assistant('طوكيو.')];
+
+    test('earlier turns go first, then the new question, with the system prompt', () async {
+      final fake = _FakeProvider((_) => const AiReply('حوالي 14 مليونًا.'));
+      final service = AiService.withProvider(fake, systemPrompt: 'تعليمات عامة');
+
+      final result = await service.askAssistantInConversation(previous, 'وكم عدد سكانها؟');
+
+      expect(result.failed, isFalse);
+      expect(result.text, 'حوالي 14 مليونًا.');
+      final sent = fake.sent.single;
+      expect(sent.systemPrompt, 'تعليمات عامة');
+      expect([for (final m in sent.messages) m.role], [AiRole.user, AiRole.assistant, AiRole.user]);
+      expect([for (final m in sent.messages) m.text], ['ما عاصمة اليابان؟', 'طوكيو.', 'وكم عدد سكانها؟']);
+    });
+
+    test('a failure comes back as the fixed message, marked failed, never thrown', () async {
+      final service = AiService.withProvider(_FakeProvider((_) => throw const AiException(AiFailure.busy)));
+
+      final result = await service.askAssistantInConversation(previous, 'سؤال');
+
+      expect(result.failed, isTrue);
+      expect(result.text, AiFailure.busy.message);
+    });
+
+    test('an empty reply is a failure too', () async {
+      final service = AiService.withProvider(_FakeProvider((_) => const AiReply('  ')));
+
+      expect((await service.askAssistantInConversation(const [], 'سؤال')).failed, isTrue);
+    });
+
+    test('without a provider nothing is sent and the reply is marked failed', () async {
+      final service = await AiService.create();
+
+      final result = await service.askAssistantInConversation(previous, 'سؤال');
+
+      expect(result.failed, isTrue);
+      expect(result.text, AiService.missingKeyMessage);
+    });
+  });
+
   group('model name rules for Gemini', () {
     test('the starting suggestion is the current stable model, not a retired one', () {
-      expect(AIConfig.modelName, 'gemini-3.8-flash');
+      expect(AIConfig.modelName, 'gemini-3.5-flash-lite');
       expect(AIConfig.modelName, isNot(startsWith('gemini-2.0')));
       expect(AIConfig.modelName, isNot(startsWith('gemini-1.5')));
     });

@@ -96,6 +96,11 @@ class AppGate extends StatefulWidget {
 class _AppGateState extends State<AppGate> {
   _GateState _state = _GateState.loading;
 
+  /// يُزاد مع كل استعادة أو مسح، وهو مفتاح [MainNavigationScreen]: تُبنى الشاشات من جديد وتقرأ
+  /// البيانات الحالية. حالة loading وحدها لا تكفي: القراءة تنتهي قبل رسم الإطار التالي، فلا
+  /// تُرسم أبدًا، وتبقى الشاشات القديمة بقوائمها في الذاكرة وتكتبها فوق ما استُعيد.
+  int _generation = 0;
+
   /// أنهى الجولة في هذا التشغيل. إن فشل حفظ رقمها لا تُعاد عليه قبل التشغيل التالي.
   bool _tourDoneThisRun = false;
 
@@ -122,7 +127,10 @@ class _AppGateState extends State<AppGate> {
 
   /// بعد المسح أو استعادة نسخة احتياطية: إعادة قراءة الحالة (ترحيب أو التطبيق ببياناته الجديدة).
   void _onDataChanged() {
-    setState(() => _state = _GateState.loading);
+    setState(() {
+      _generation++;
+      _state = _GateState.loading;
+    });
     _load();
   }
 
@@ -158,7 +166,7 @@ class _AppGateState extends State<AppGate> {
       _GateState.loading => const Scaffold(body: Center(child: CircularProgressIndicator())),
       _GateState.onboarding => OnboardingScreen(onFinished: _load),
       _GateState.tour => AppTourScreen(mandatory: true, onFinished: _onTourFinished),
-      _GateState.ready => const MainNavigationScreen(),
+      _GateState.ready => MainNavigationScreen(key: ValueKey(_generation)),
     };
   }
 }

@@ -19,6 +19,7 @@ class DatabaseService {
     'laundry_schedule',
     'shopping',
     coachSeenQuestionsKey,
+    focusResultsKey,
   ];
 
   /// أسئلة المدرب التي ظهرت ({id, at})، حتى لا يتكرر سؤال قبل أن تظهر كل أسئلة مجاله.
@@ -134,6 +135,15 @@ class DatabaseService {
 
   Future<void> saveCoachSeenQuestions(List<Map<String, dynamic>> entries) =>
       _writeList(coachSeenQuestionsKey, entries);
+
+  // --- نتائج تمارين «التركيز» (FocusResultsStore) ---
+  /// {game, level, at, durationMs, score, mistakes}: أرقام فقط بلا نص يكتبه المستخدم. تقدّم
+  /// المستخدم، فتدخل النسخة الاحتياطية وتنتقل معه لجوال جديد.
+  static const String focusResultsKey = 'focus_results';
+
+  List<Map<String, dynamic>> getFocusResults() => _readList(focusResultsKey);
+
+  Future<void> saveFocusResults(List<Map<String, dynamic>> results) => _writeList(focusResultsKey, results);
 
   // --- ملاحظات السلامة في التأمل ---
   // تظهر مرة واحدة لكل نوع (جاما، الحركي). إعداد خاص بالجهاز خارج النسخة الاحتياطية عمدًا،

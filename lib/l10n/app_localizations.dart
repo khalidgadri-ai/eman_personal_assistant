@@ -5263,6 +5263,210 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'الحياة الرقمية'**
   String get coachDomainDigital;
+
+  /// No description provided for @tabFocus.
+  ///
+  /// In ar, this message translates to:
+  /// **'التركيز'**
+  String get tabFocus;
+
+  /// No description provided for @focusIntro.
+  ///
+  /// In ar, this message translates to:
+  /// **'تمارين قصيرة وممتعة للانتباه، نحو دقيقة لكل تمرين. تعمل بلا إنترنت.'**
+  String get focusIntro;
+
+  /// No description provided for @focusStreak.
+  ///
+  /// In ar, this message translates to:
+  /// **'أيام متتالية: {count}'**
+  String focusStreak(int count);
+
+  /// No description provided for @focusWeekCount.
+  ///
+  /// In ar, this message translates to:
+  /// **'تمارين آخر 7 أيام: {count}'**
+  String focusWeekCount(int count);
+
+  /// No description provided for @focusUsageHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'وقت طويل في تطبيقات التواصل اليوم؟ جرّب دقيقة تركيز.'**
+  String get focusUsageHint;
+
+  /// No description provided for @focusSchulteTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'جدول الأرقام'**
+  String get focusSchulteTitle;
+
+  /// No description provided for @focusSchulteCard.
+  ///
+  /// In ar, this message translates to:
+  /// **'اضغط الأرقام بالترتيب بأسرع ما يمكن.'**
+  String get focusSchulteCard;
+
+  /// No description provided for @focusSchulteHow.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأرقام مبعثرة في الشبكة. اضغطها بالترتيب: 1 ثم 2 ثم 3 حتى آخر رقم، بأسرع ما يمكن. الضغط على رقم غير التالي يُحسب خطأ.'**
+  String get focusSchulteHow;
+
+  /// No description provided for @focusNext.
+  ///
+  /// In ar, this message translates to:
+  /// **'التالي: {number}'**
+  String focusNext(int number);
+
+  /// No description provided for @focusLevel.
+  ///
+  /// In ar, this message translates to:
+  /// **'المستوى'**
+  String get focusLevel;
+
+  /// No description provided for @focusStart.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابدأ'**
+  String get focusStart;
+
+  /// No description provided for @focusBest.
+  ///
+  /// In ar, this message translates to:
+  /// **'أفضل نتيجة: {value}'**
+  String focusBest(String value);
+
+  /// No description provided for @focusBestAtLevel.
+  ///
+  /// In ar, this message translates to:
+  /// **'أفضل نتيجة: {value} ({level})'**
+  String focusBestAtLevel(String value, String level);
+
+  /// No description provided for @focusPause.
+  ///
+  /// In ar, this message translates to:
+  /// **'إيقاف مؤقت'**
+  String get focusPause;
+
+  /// No description provided for @focusPaused.
+  ///
+  /// In ar, this message translates to:
+  /// **'متوقف مؤقتًا'**
+  String get focusPaused;
+
+  /// No description provided for @focusResume.
+  ///
+  /// In ar, this message translates to:
+  /// **'تابع'**
+  String get focusResume;
+
+  /// No description provided for @focusEnd.
+  ///
+  /// In ar, this message translates to:
+  /// **'إنهاء دون حفظ'**
+  String get focusEnd;
+
+  /// No description provided for @focusResultTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'نتيجتك'**
+  String get focusResultTitle;
+
+  /// No description provided for @focusNewBest.
+  ///
+  /// In ar, this message translates to:
+  /// **'أفضل نتيجة جديدة!'**
+  String get focusNewBest;
+
+  /// No description provided for @focusMistakes.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأخطاء: {count}'**
+  String focusMistakes(int count);
+
+  /// No description provided for @focusSeconds.
+  ///
+  /// In ar, this message translates to:
+  /// **'{value} ث'**
+  String focusSeconds(String value);
+
+  /// No description provided for @focusAgain.
+  ///
+  /// In ar, this message translates to:
+  /// **'مرة أخرى'**
+  String get focusAgain;
+
+  /// No description provided for @focusOddTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'الحرف المختلف'**
+  String get focusOddTitle;
+
+  /// No description provided for @focusOddCard.
+  ///
+  /// In ar, this message translates to:
+  /// **'حرف واحد مختلف بين حروف متشابهة. أين هو؟'**
+  String get focusOddCard;
+
+  /// No description provided for @focusOddHow.
+  ///
+  /// In ar, this message translates to:
+  /// **'تظهر شبكة من حرف واحد، وفيها خانة واحدة فقط بحرف يشبهه، مثل «ت» بين «ب». اضغط الحرف المختلف لتبدأ شبكة جديدة. تكبر الشبكة كل ثلاث إجابات صحيحة، والمدة دقيقة واحدة.'**
+  String get focusOddHow;
+
+  /// No description provided for @focusCorrect.
+  ///
+  /// In ar, this message translates to:
+  /// **'{count, plural, =0{لا إجابات صحيحة} =1{إجابة صحيحة واحدة} =2{إجابتان صحيحتان} few{{count} إجابات صحيحة} many{{count} إجابة صحيحة} other{{count} إجابة صحيحة}}'**
+  String focusCorrect(int count);
+
+  /// No description provided for @focusColorTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'لون الكلمة'**
+  String get focusColorTitle;
+
+  /// No description provided for @focusColorCard.
+  ///
+  /// In ar, this message translates to:
+  /// **'المطلوب لون الحبر، لا الكلمة المكتوبة.'**
+  String get focusColorCard;
+
+  /// No description provided for @focusColorHow.
+  ///
+  /// In ar, this message translates to:
+  /// **'تظهر كلمة لون، وغالبًا تكون مكتوبة بلون آخر، مثل كلمة «أزرق» بالحبر البرتقالي. المطلوب زر لون الحبر، لا الكلمة المكتوبة. الضغط على لون آخر يُحسب خطأ، والمدة دقيقة واحدة.'**
+  String get focusColorHow;
+
+  /// No description provided for @focusColorBlue.
+  ///
+  /// In ar, this message translates to:
+  /// **'أزرق'**
+  String get focusColorBlue;
+
+  /// No description provided for @focusColorOrange.
+  ///
+  /// In ar, this message translates to:
+  /// **'برتقالي'**
+  String get focusColorOrange;
+
+  /// No description provided for @focusColorYellow.
+  ///
+  /// In ar, this message translates to:
+  /// **'أصفر'**
+  String get focusColorYellow;
+
+  /// No description provided for @focusColorPink.
+  ///
+  /// In ar, this message translates to:
+  /// **'وردي'**
+  String get focusColorPink;
+
+  /// No description provided for @focusAverageAnswer.
+  ///
+  /// In ar, this message translates to:
+  /// **'متوسط الإجابة: {value}'**
+  String focusAverageAnswer(String value);
 }
 
 class _AppLocalizationsDelegate

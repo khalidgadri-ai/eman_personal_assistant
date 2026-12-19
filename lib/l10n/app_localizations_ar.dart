@@ -3059,4 +3059,139 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get coachDomainDigital => 'الحياة الرقمية';
+
+  @override
+  String get tabFocus => 'التركيز';
+
+  @override
+  String get focusIntro =>
+      'تمارين قصيرة وممتعة للانتباه، نحو دقيقة لكل تمرين. تعمل بلا إنترنت.';
+
+  @override
+  String focusStreak(int count) {
+    return 'أيام متتالية: $count';
+  }
+
+  @override
+  String focusWeekCount(int count) {
+    return 'تمارين آخر 7 أيام: $count';
+  }
+
+  @override
+  String get focusUsageHint =>
+      'وقت طويل في تطبيقات التواصل اليوم؟ جرّب دقيقة تركيز.';
+
+  @override
+  String get focusSchulteTitle => 'جدول الأرقام';
+
+  @override
+  String get focusSchulteCard => 'اضغط الأرقام بالترتيب بأسرع ما يمكن.';
+
+  @override
+  String get focusSchulteHow =>
+      'الأرقام مبعثرة في الشبكة. اضغطها بالترتيب: 1 ثم 2 ثم 3 حتى آخر رقم، بأسرع ما يمكن. الضغط على رقم غير التالي يُحسب خطأ.';
+
+  @override
+  String focusNext(int number) {
+    return 'التالي: $number';
+  }
+
+  @override
+  String get focusLevel => 'المستوى';
+
+  @override
+  String get focusStart => 'ابدأ';
+
+  @override
+  String focusBest(String value) {
+    return 'أفضل نتيجة: $value';
+  }
+
+  @override
+  String focusBestAtLevel(String value, String level) {
+    return 'أفضل نتيجة: $value ($level)';
+  }
+
+  @override
+  String get focusPause => 'إيقاف مؤقت';
+
+  @override
+  String get focusPaused => 'متوقف مؤقتًا';
+
+  @override
+  String get focusResume => 'تابع';
+
+  @override
+  String get focusEnd => 'إنهاء دون حفظ';
+
+  @override
+  String get focusResultTitle => 'نتيجتك';
+
+  @override
+  String get focusNewBest => 'أفضل نتيجة جديدة!';
+
+  @override
+  String focusMistakes(int count) {
+    return 'الأخطاء: $count';
+  }
+
+  @override
+  String focusSeconds(String value) {
+    return '$value ث';
+  }
+
+  @override
+  String get focusAgain => 'مرة أخرى';
+
+  @override
+  String get focusOddTitle => 'الحرف المختلف';
+
+  @override
+  String get focusOddCard => 'حرف واحد مختلف بين حروف متشابهة. أين هو؟';
+
+  @override
+  String get focusOddHow =>
+      'تظهر شبكة من حرف واحد، وفيها خانة واحدة فقط بحرف يشبهه، مثل «ت» بين «ب». اضغط الحرف المختلف لتبدأ شبكة جديدة. تكبر الشبكة كل ثلاث إجابات صحيحة، والمدة دقيقة واحدة.';
+
+  @override
+  String focusCorrect(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count إجابة صحيحة',
+      many: '$count إجابة صحيحة',
+      few: '$count إجابات صحيحة',
+      two: 'إجابتان صحيحتان',
+      one: 'إجابة صحيحة واحدة',
+      zero: 'لا إجابات صحيحة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get focusColorTitle => 'لون الكلمة';
+
+  @override
+  String get focusColorCard => 'المطلوب لون الحبر، لا الكلمة المكتوبة.';
+
+  @override
+  String get focusColorHow =>
+      'تظهر كلمة لون، وغالبًا تكون مكتوبة بلون آخر، مثل كلمة «أزرق» بالحبر البرتقالي. المطلوب زر لون الحبر، لا الكلمة المكتوبة. الضغط على لون آخر يُحسب خطأ، والمدة دقيقة واحدة.';
+
+  @override
+  String get focusColorBlue => 'أزرق';
+
+  @override
+  String get focusColorOrange => 'برتقالي';
+
+  @override
+  String get focusColorYellow => 'أصفر';
+
+  @override
+  String get focusColorPink => 'وردي';
+
+  @override
+  String focusAverageAnswer(String value) {
+    return 'متوسط الإجابة: $value';
+  }
 }

@@ -1667,5 +1667,105 @@
   "payBenefitTools": "أدوات المدرب الأربع: فحص المعتقد، والصوت الداخلي، والقرار بين خيارين، وتغيير العادة.",
   "coachDomainRelationships": "العلاقات",
   "coachDomainWork": "العمل والمسار المهني",
-  "coachDomainDigital": "الحياة الرقمية"
+  "coachDomainDigital": "الحياة الرقمية",
+  "tabFocus": "التركيز",
+  "focusIntro": "تمارين قصيرة وممتعة للانتباه، نحو دقيقة لكل تمرين. تعمل بلا إنترنت.",
+  "focusStreak": "أيام متتالية: {count}",
+  "@focusStreak": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "focusWeekCount": "تمارين آخر 7 أيام: {count}",
+  "@focusWeekCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "focusUsageHint": "وقت طويل في تطبيقات التواصل اليوم؟ جرّب دقيقة تركيز.",
+  "focusSchulteTitle": "جدول الأرقام",
+  "focusSchulteCard": "اضغط الأرقام بالترتيب بأسرع ما يمكن.",
+  "focusSchulteHow": "الأرقام مبعثرة في الشبكة. اضغطها بالترتيب: 1 ثم 2 ثم 3 حتى آخر رقم، بأسرع ما يمكن. الضغط على رقم غير التالي يُحسب خطأ.",
+  "focusNext": "التالي: {number}",
+  "@focusNext": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "focusLevel": "المستوى",
+  "focusStart": "ابدأ",
+  "focusBest": "أفضل نتيجة: {value}",
+  "@focusBest": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "focusBestAtLevel": "أفضل نتيجة: {value} ({level})",
+  "@focusBestAtLevel": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "focusPause": "إيقاف مؤقت",
+  "focusPaused": "متوقف مؤقتًا",
+  "focusResume": "تابع",
+  "focusEnd": "إنهاء دون حفظ",
+  "focusResultTitle": "نتيجتك",
+  "focusNewBest": "أفضل نتيجة جديدة!",
+  "focusMistakes": "الأخطاء: {count}",
+  "@focusMistakes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "focusSeconds": "{value} ث",
+  "@focusSeconds": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "focusAgain": "مرة أخرى",
+  "focusOddTitle": "الحرف المختلف",
+  "focusOddCard": "حرف واحد مختلف بين حروف متشابهة. أين هو؟",
+  "focusOddHow": "تظهر شبكة من حرف واحد، وفيها خانة واحدة فقط بحرف يشبهه، مثل «ت» بين «ب». اضغط الحرف المختلف لتبدأ شبكة جديدة. تكبر الشبكة كل ثلاث إجابات صحيحة، والمدة دقيقة واحدة.",
+  "focusCorrect": "{count, plural, =0{لا إجابات صحيحة} =1{إجابة صحيحة واحدة} =2{إجابتان صحيحتان} few{{count} إجابات صحيحة} many{{count} إجابة صحيحة} other{{count} إجابة صحيحة}}",
+  "@focusCorrect": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "focusColorTitle": "لون الكلمة",
+  "focusColorCard": "المطلوب لون الحبر، لا الكلمة المكتوبة.",
+  "focusColorHow": "تظهر كلمة لون، وغالبًا تكون مكتوبة بلون آخر، مثل كلمة «أزرق» بالحبر البرتقالي. المطلوب زر لون الحبر، لا الكلمة المكتوبة. الضغط على لون آخر يُحسب خطأ، والمدة دقيقة واحدة.",
+  "focusColorBlue": "أزرق",
+  "focusColorOrange": "برتقالي",
+  "focusColorYellow": "أصفر",
+  "focusColorPink": "وردي",
+  "focusAverageAnswer": "متوسط الإجابة: {value}",
+  "@focusAverageAnswer": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  }
 }

@@ -10,6 +10,7 @@ import '../../core/widgets/ai_provider_screen.dart';
 import '../../core/widgets/entry_dialog.dart';
 import '../../core/widgets/undo_snackbar.dart';
 import '../awareness/usage_awareness_screen.dart';
+import '../focus/focus_tab.dart';
 import '../meditation/meditation_tab.dart';
 import '../reminders/reminder_notice.dart';
 import '../settings/settings_button.dart';
@@ -55,7 +56,8 @@ class _HealthFitnessScreenState extends State<HealthFitnessScreen> with SingleTi
   @override
   void initState() {
     super.initState();
-    _tabController = TabController(length: 4, vsync: this)..addListener(_onTabChanged);
+    // الأرقام ثابتة: التمارين 0، الأدوية 1، العناية 2، التأمل 3، التركيز 4.
+    _tabController = TabController(length: 5, vsync: this)..addListener(_onTabChanged);
     _loadData();
   }
 
@@ -432,7 +434,7 @@ class _HealthFitnessScreenState extends State<HealthFitnessScreen> with SingleTi
         ],
         bottom: TabBar(
           controller: _tabController,
-          // أربعة أقسام: قابل للتمرير حتى لا تُقصّ الأسماء على الجوالات الضيقة.
+          // خمسة أقسام: قابل للتمرير حتى لا تُقصّ الأسماء على الجوالات الضيقة.
           isScrollable: true,
           tabAlignment: TabAlignment.start,
           indicatorColor: AppTheme.accentColor,
@@ -443,6 +445,7 @@ class _HealthFitnessScreenState extends State<HealthFitnessScreen> with SingleTi
             Tab(text: context.l10n.tabMeds),
             Tab(text: context.l10n.tabCare),
             Tab(text: context.l10n.tabMeditation),
+            Tab(text: context.l10n.tabFocus),
           ],
         ),
       ),
@@ -454,6 +457,7 @@ class _HealthFitnessScreenState extends State<HealthFitnessScreen> with SingleTi
           _buildMedsTab(),
           _buildBeautyTab(),
           const MeditationTab(),
+          const FocusTab(),
         ],
       ),
     );

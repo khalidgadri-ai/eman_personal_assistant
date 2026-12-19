@@ -3043,4 +3043,135 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get coachDomainDigital => 'Digital life';
+
+  @override
+  String get tabFocus => 'Focus';
+
+  @override
+  String get focusIntro =>
+      'Short, fun attention exercises, about a minute each. They work offline.';
+
+  @override
+  String focusStreak(int count) {
+    return 'Days in a row: $count';
+  }
+
+  @override
+  String focusWeekCount(int count) {
+    return 'Exercises in the last 7 days: $count';
+  }
+
+  @override
+  String get focusUsageHint =>
+      'Lots of social media time today? Try a focus minute.';
+
+  @override
+  String get focusSchulteTitle => 'Number grid';
+
+  @override
+  String get focusSchulteCard => 'Tap the numbers in order as fast as you can.';
+
+  @override
+  String get focusSchulteHow =>
+      'The numbers are scattered across the grid. Tap them in order: 1, then 2, then 3, up to the last one, as fast as you can. Tapping any number other than the next one counts as a mistake.';
+
+  @override
+  String focusNext(int number) {
+    return 'Next: $number';
+  }
+
+  @override
+  String get focusLevel => 'Level';
+
+  @override
+  String get focusStart => 'Start';
+
+  @override
+  String focusBest(String value) {
+    return 'Your best: $value';
+  }
+
+  @override
+  String focusBestAtLevel(String value, String level) {
+    return 'Your best: $value ($level)';
+  }
+
+  @override
+  String get focusPause => 'Pause';
+
+  @override
+  String get focusPaused => 'Paused';
+
+  @override
+  String get focusResume => 'Resume';
+
+  @override
+  String get focusEnd => 'End without saving';
+
+  @override
+  String get focusResultTitle => 'Your result';
+
+  @override
+  String get focusNewBest => 'New personal best!';
+
+  @override
+  String focusMistakes(int count) {
+    return 'Mistakes: $count';
+  }
+
+  @override
+  String focusSeconds(String value) {
+    return '$value s';
+  }
+
+  @override
+  String get focusAgain => 'Again';
+
+  @override
+  String get focusOddTitle => 'Odd letter out';
+
+  @override
+  String get focusOddCard => 'One letter is different. Where is it?';
+
+  @override
+  String get focusOddHow =>
+      'The grid is filled with one letter, except a single look-alike, such as a d among b\'s. Tap the odd one to get a new grid. The grid grows after every three correct answers, and you have one minute.';
+
+  @override
+  String focusCorrect(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count correct answers',
+      one: '1 correct answer',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get focusColorTitle => 'Word colour';
+
+  @override
+  String get focusColorCard => 'Tap the ink colour, not the word.';
+
+  @override
+  String get focusColorHow =>
+      'A colour word appears, often written in another colour, such as the word \"Blue\" in orange ink. Tap the button for the ink colour, not the word. Any other colour counts as a mistake, and you have one minute.';
+
+  @override
+  String get focusColorBlue => 'Blue';
+
+  @override
+  String get focusColorOrange => 'Orange';
+
+  @override
+  String get focusColorYellow => 'Yellow';
+
+  @override
+  String get focusColorPink => 'Pink';
+
+  @override
+  String focusAverageAnswer(String value) {
+    return 'Average answer: $value';
+  }
 }
